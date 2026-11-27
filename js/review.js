@@ -4,6 +4,8 @@ import { FLOW } from './flow.js';
 
 const RED = '#e84118', BLUE = '#17b5e2', YEL = '#e0a800', GRN = '#2e9a5c';
 const CALC_COPY = 'https://docs.google.com/spreadsheets/d/1sAgBDU3gAdeaX3Yb-vj_kUcr8O6iFQ0tOwA9cEzLvyw/copy';
+// 11/27 대회 결과(계산왕 앱 기록으로 계산: 정답 100점 + 먼저 맞힌 순 가산점, 동점이면 걸린 시간 합이 짧은 순) — 이름 가운데 글자는 O
+const CALC_WIN = [['1등', '장O환', '2문제 · 217점'], ['2등', '조O진', '1문제 · 110점(23초)']];
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -130,11 +132,13 @@ function moodPart() {
 }
 
 function calcPart() {
-  return el('div', { class: 'prizes' },
+  return [el('div', { class: 'winners' }, el('b', {}, '🏆 오늘의 계산왕'),
+    ...CALC_WIN.map(([r, n, d]) => el('span', { class: 'win' }, el('em', {}, r), ` ${n} 선생님 `, el('small', {}, d)))),
+  el('div', { class: 'prizes' },
     ...[['1등', '알지오매스 활용 문항디자인', 'img/book-item-design.jpg', 'https://product.kyobobook.co.kr/detail/S000218972927'],
         ['2등', '알지오매스 활용 중학교 수학 프로젝트 활동', 'img/book-project.jpg', 'https://product.kyobobook.co.kr/detail/S000213104896']]
       .map(([r, t, img, url]) => el('a', { class: 'prize', href: url, target: '_blank', rel: 'noopener' }, el('img', { src: img, alt: '' }),
-        el('div', {}, el('b', {}, `🎁 ${r} 선물`), el('br'), `『${t}』`))));
+        el('div', {}, el('b', {}, `🎁 ${r} 선물 · ${CALC_WIN.find((w) => w[0] === r)[1]} 선생님`), el('br'), `『${t}』`))))];
 }
 
 function videoPart() {

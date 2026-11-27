@@ -26,3 +26,7 @@
   .prizes { grid-template-columns: 1fr; }
   .short-table td:nth-child(3), .short-table th:nth-child(3) { display: none; }
 }
+.winners { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: #fff; border: 2px solid #ffe07a; border-radius: 12px; padding: 10px 14px; font-size: 17px; }
+.win em { font-style: normal; font-weight: 900; color: #fff; background: #e84118; border-radius: 99px; padding: 1px 10px; font-size: 14px; }
+.win:nth-of-type(2) em { background: #17b5e2; }
+.win small { color: var(--muted); font-size: 13px; }
