@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오답의 재발견 · 사업 소개</title>
+<meta name="description" content="A teacher-built AI-supported math classroom system for the 'Learning from Mistakes' project at Guwol Middle School, Incheon.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237DCBB5'/><text x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='serif'>π</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+@font-face{font-family:"Jalnan Gothic";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.woff") format("woff");font-display:swap}
+:root{color-scheme:only light;
+  --brand:#7DCBB5;--brand-deep:#4FAE97;--brand-tint:#D6ECE7;--band:#EAF6F2;
+  --accent:#D9584F;--sky:#E9F2FA;--butter:#F6EFD9;--navy:#3B55A0;--navy-soft:#7F95DE;
+  --ink:#1B1F2A;--ink2:#4A4F5C;--muted:#8A8F9C;--line:#E6E8EE;--row:#F3F3F4;
+  --f-display:"Jalnan Gothic","Pretendard Variable",Pretendard,sans-serif;
+  --f-body:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f-body);background:#fff;color:var(--ink2);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+[data-lang="en"] [lang="ko"],[data-lang="ko"] [lang="en"]{display:none!important}
+a{color:var(--navy)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-family:var(--f-display);font-size:19px;color:var(--brand-deep);text-decoration:none;white-space:nowrap}
+.brand small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--band)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{font:700 13px var(--f-body);border:0;background:#fff;color:var(--ink2);padding:7px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--brand-deep);color:#fff}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--brand) 0%,#9dd9c8 55%,var(--band) 100%);color:#fff;padding:56px 0 44px;position:relative;overflow:hidden}
+.hero:after{content:"π  Σ  △  ○";position:absolute;right:-10px;bottom:-30px;font:400 120px var(--f-display);color:#ffffff26;letter-spacing:20px;white-space:nowrap}
+.kicker{display:inline-block;background:#ffffff33;border:1px solid #ffffff66;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.2;margin:16px 0 10px;color:#fff;text-shadow:0 2px 12px #2b7a6640}
+.hero p.lead{font-size:clamp(16px,2.2vw,20px);max-width:760px;margin:0;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;position:relative;z-index:1}
+.fact{background:#ffffffe8;color:var(--ink);border-radius:16px;padding:14px 16px}
+.fact b{display:block;font-family:var(--f-display);font-weight:400;font-size:22px;color:var(--brand-deep)}
+.fact span{font-size:13.5px;color:var(--ink2)}
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.tint{background:#FAFCFB}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,3.4vw,34px);color:var(--ink);margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{display:inline-block;background:var(--brand-deep);color:#fff;border-radius:10px;font-size:.62em;padding:2px 10px;margin-right:10px;vertical-align:.18em}
+.sub{margin:0 0 26px;color:var(--muted);font-size:16px}
+h3{font-size:19px;color:var(--ink);margin:0 0 6px}
+/* cycle */
+.cycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.step .ic{font-size:26px}
+.step b{display:block;color:var(--ink);font-size:16px;margin:6px 0 2px}
+.step p{margin:0;font-size:14.5px}
+.step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:42%;font-weight:800;color:var(--brand-deep);background:#fff;border-radius:50%;width:22px;text-align:center}
+.note{background:var(--butter);border-radius:14px;padding:14px 18px;font-size:15px}
+.note b{color:var(--ink)}
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.phase{border-radius:18px;padding:18px;border:1px solid var(--line);background:#fff}
+.phase .t{font-weight:800;font-size:13px;color:#fff;border-radius:999px;padding:2px 10px;display:inline-block}
+.phase.p1 .t{background:var(--navy)}.phase.p2 .t{background:var(--accent)}.phase.p3 .t{background:var(--brand-deep)}
+.phase h3{margin-top:8px}
+.phase ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.phase li{margin:2px 0}
+/* screenshot grid */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #1b1f2a0d;display:flex;flex-direction:column}
+figure.shot img{cursor:zoom-in;aspect-ratio:16/9;object-fit:cover;object-position:top;width:100%;border-bottom:1px solid var(--line)}
+figure.shot figcaption{padding:10px 12px 12px;font-size:14px}
+figure.shot figcaption b{color:var(--ink);display:block;font-size:14.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tag.s{background:var(--sky);color:var(--navy)}.tag.t{background:#FDECEA;color:var(--accent)}.tag.p{background:var(--band);color:var(--brand-deep)}
+/* features */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px;align-items:center;padding:26px 0;border-top:1px dashed var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.rev{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.feat.rev .txt{order:2}
+.feat ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.feat li{margin:3px 0}
+.feat .pic{display:grid;gap:10px}
+.feat .pic img{border:1px solid var(--line);border-radius:12px;cursor:zoom-in;box-shadow:0 2px 10px #1b1f2a14}
+.feat .pic.duo{grid-template-columns:1fr 1fr}
+/* data */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;color:var(--navy)}
+.kpi span{font-size:14px}
+.bars{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.bar{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin:10px 0}
+.bar .lab{font-size:14px;font-weight:700;color:var(--ink)}
+.stack{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:800;color:#fff}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.mi{background:var(--accent)}.ji{background:var(--navy)}.ne{background:#A9ADB8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.quote{background:var(--sky);border-radius:14px;padding:14px 18px;margin-top:14px;font-size:15px}
+.quote small{display:block;color:var(--muted);font-weight:700;margin-bottom:4px}
+.caveat{font-size:13.5px;color:var(--muted);margin-top:12px}
+.caveat li{margin:2px 0}
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.pr .ic{font-size:28px}
+.pr p{margin:4px 0 0;font-size:14.5px}
+/* routines & AI */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .ic{font-size:28px}
+.card h3{font-size:17px;margin:6px 0 4px}
+.card p{margin:0;font-size:14.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.tiers{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.tiers span{font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;color:#fff}
+.pts{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pts th,.pts td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.pts th{background:var(--band);color:var(--ink)}
+.pts td:last-child,.pts th:last-child{text-align:right;white-space:nowrap}
+.ai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ai .card{border-left:5px solid var(--navy-soft)}
+.guard{margin-top:16px}
+.guard li{margin:3px 0}
+@media (max-width:900px){.cards,.ai{grid-template-columns:1fr}}
+/* lesson plan */
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.goal{background:var(--sky);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.goal b{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
+.plan{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.plan .r{display:grid;grid-template-columns:76px 84px minmax(0,1.15fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.plan .r:first-child{border-top:0}
+.plan .r>div{padding:10px 12px;font-size:14px}
+.plan .h>div{background:var(--band);font-weight:800;color:var(--ink);font-size:13px}
+.plan .tm{font-weight:800;color:var(--ink)}
+.plan .pg{color:var(--muted);font-weight:700;white-space:nowrap}
+.plan .mon{background:#FFF8F7;color:var(--ink2)}
+.plan .mon:before{content:"👀 ";}
+.plan .h .mon:before{content:"";}
+.plan .r.p1 .tm{color:var(--navy)}.plan .r.p2 .tm{color:var(--accent)}.plan .r.p3 .tm{color:var(--brand-deep)}
+@media (max-width:900px){
+  .goals{grid-template-columns:1fr}
+  .plan .r{grid-template-columns:80px minmax(0,1fr)}
+  .plan .tm{white-space:nowrap}
+  .plan .h{display:none}
+  .plan .r>div:nth-child(2){grid-column:1}
+  .plan .r>div:nth-child(3),.plan .r>div:nth-child(4){grid-column:2}
+  .plan .r>div:nth-child(2){grid-row:2}
+  .plan .r>div:nth-child(3){grid-row:1}
+  .plan .r>div:nth-child(4){grid-row:2}
+  .plan .r>div:nth-child(1){grid-row:1}
+}
+/* monitoring */
+.mons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.mons .card{border-top:4px solid var(--accent)}
+@media (max-width:900px){.mons{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--ink);color:#c9ced9;padding:36px 0;font-size:14px}
+footer b{color:#fff}
+footer .row{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{width:110px;background:#fff;border-radius:10px;padding:6px}
+/* lightbox */
+.lb{position:fixed;inset:0;background:#0d1117e6;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 10px 40px #0008}
+.lb p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:14px;margin:0;padding:0 20px}
+@media (max-width:900px){
+  .facts,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:not(:last-child):after{display:none}
+  .timeline,.prin{grid-template-columns:1fr}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat,.feat.rev{grid-template-columns:1fr}
+  .feat.rev .txt{order:0}
+  .nav{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .shots,.shots.two{grid-template-columns:1fr}
+  .bar{grid-template-columns:1fr}
+  .hero{padding:40px 0 32px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">오답의 재발견<small>구월중학교 · 연수 안내</small></a>
+  <nav class="nav">
+    <a href="#project">사업 소개</a>
+    <a href="#today">오늘 체험</a>
+    <a href="#platform">수업 시스템</a>
+    <a href="#routines">참여·AI</a>
+    <a href="#teacher">교사 화면</a>
+    <a href="#data">학생 변화</a>
+    <a href="#principles">설계 원칙</a>
+  </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <span class="kicker">중학교 교원 학생중심 수업 연수 · 2026년 11월 27일(금)</span>
+  <h1>오답의 재발견</h1>
+  <p class="lead">틀린 답을 지우지 않고 학생 생각의 기록으로 모읍니다. 학생이 먼저 생각을 남기고, 3D 도구로 직접 확인하며, 근거를 가지고 생각을 바꾸는 중학교 1학년 수학 수업입니다. 오늘은 선생님들이 학생이 되어 이 수업을 직접 겪어 봅니다.</p>
+  <div class="facts">
+    <div class="fact"><b>중1 · 10개 반</b><span>정규 수학 수업에서 운영</span></div>
+    <div class="fact"><b>회전체</b><span>집중 단원</span></div>
+    <div class="fact"><b>진단 → 처방</b><span>오개념을 모아 수업으로 되돌려 주기</span></div>
+    <div class="fact"><b>Firebase + AI</b><span>교사가 직접 만든 수업 시스템</span></div>
+  </div>
+</div></div>
+
+<!-- 1. project -->
+<section id="project"><div class="wrap">
+  <h2><span class="num">1</span>프로젝트: 오답의 재발견</h2>
+  <p class="sub">한국과학창의재단·인천광역시교육청 「오답의 재발견」 운영학교 사업입니다. 구월중학교는 1학년 10개 반 정규 수학 수업에서 운영하고 있습니다. 한 학기 동안 아래 다섯 단계를 되풀이했습니다.</p>
+  <div class="cycle">
+    <div class="step"><div class="ic">✍️</div><b>1. 생각 기록</b><p>답 + 이유 + 확신도(1~4)를 먼저 남깁니다.</p></div>
+    <div class="step"><div class="ic">🔎</div><b>2. 오개념 진단</b><p>틀린 보기마다 오개념이 연결되어 있고, 자신 있게 틀린 답을 증거로 셉니다.</p></div>
+    <div class="step"><div class="ic">🧭</div><b>3. 교사 처방</b><p>반 전체 오개념 지도를 보고 다음 수업의 반례·3D 확인 활동을 고릅니다.</p></div>
+    <div class="step"><div class="ic">🔁</div><b>4. 다시 생각</b><p>같은 질문을 다시 풀고 무엇이 바뀌었는지 설명합니다(3-Step 회고).</p></div>
+    <div class="step"><div class="ic">🛠️</div><b>5. 실생활로 만들기</b><p>다시 실생활 맥락으로: 실생활 회전체를 공학도구(알지오3D)로 직접 만들고, 그림판3D로 꾸미고, 증강현실(AR)로 구현합니다.</p></div>
+  </div>
+  <div class="note"><b>AI는 생각한 다음에.</b> AI가 먼저 답을 주지 않습니다. 학생이 답을 정한 뒤에만 되묻는 질문을 하고, 처음 답은 고칠 수 없게 남깁니다.</div>
+</div></section>
+
+<!-- 2. today: 연수 체험 순서 -->
+<section id="today" class="tint"><div class="wrap">
+  <h2><span class="num">2</span>오늘 학생이 되어 체험할 것</h2>
+  <p class="sub">연수 사이트 머리줄 <b>[🔑 학생 계정]</b>에서 받은 연수용 학생 계정(db○○@guwol.icems.kr)으로 오답의 재발견에 들어갑니다. 강사는 교사 화면을 Zoom으로 공유해 여러분의 답이 실시간으로 모이는 모습을 보여 드립니다.</p>
+  <div class="cycle">
+    <div class="step"><div class="ic">📅</div><b>체험① 참여 장치</b><p>출석 체크 → 오늘의 퀴즈 → 준비 진단(초등 입체도형) → 질문하기. 매일 수학으로 돌아오게 하는 작은 일과입니다.</p></div>
+    <div class="step"><div class="ic">🔄</div><b>체험② 회전체 만들기</b><p>웹 활동지로 예상 그림 → 3D 확인 → 숨은 단서 → 나만의 회전체 설계까지. 교사는 쪽별로 모든 그림을 봅니다.</p></div>
+    <div class="step"><div class="ic">🏫</div><b>체험③ 처방 수업 1차시</b><p>사전 진단에서 모은 오개념으로 만든 수업지도안 1차시 「무엇이 맞을까?」. 끝나면 Gemini가 개별 피드백을 씁니다.</p></div>
+    <div class="step"><div class="ic">📋</div><b>사전 진단</b><p>회전체 사전 진단 「회전체 탐정 노트」. 답·이유·확신도를 고르면 반 전체 오개념 지도가 그려집니다.</p></div>
+    <div class="step"><div class="ic">📔</div><b>수학 일기</b><p>오늘 수업을 별점과 네 칸 글로 돌아봅니다. 교사가 답장하면 학생 첫 화면에 알림이 뜹니다.</p></div>
+  </div>
+  <div class="note"><b>교사의 눈으로도 보세요.</b> 학생 화면을 누르면서, 이 기록이 교사 화면에서 어떻게 보이고 다음 수업에 어떻게 쓰일지 함께 떠올려 보세요.</div>
+  <h3 style="margin-top:30px">회전체 만들기 수업 흐름 (45분)</h3>
+  <div class="timeline">
+    <div class="phase p1"><span class="t">0–15′</span>
+      <h3>1부 · 누구의 말이 맞을까?</h3>
+      <ol>
+        <li>민수: "회전축에 수직인 평면으로 자른 단면은 원이다." 지연: "원이 아닐 수도 있다." 누구에게 동의하는지 고르고 이유 쓰기</li>
+        <li>사다리꼴 두 개로 회전체를 예상해 그리고, 직접 고른 두 높이에서 자른 단면을 예상해 그리기</li>
+        <li>3D로 확인: 360° 돌려 회전체를 만들고 고른 높이에서 잘라 보기</li>
+      </ol>
+    </div>
+    <div class="phase p2"><span class="t">≈15′</span>
+      <h3>숨은 단서</h3>
+      <ol>
+        <li>단면 모양을 결정하는 것은? → 단면의 <b>경계</b>(평면도형의 어느 부분이 축에 닿아 있는가)</li>
+        <li>같은 질문에 다시 답하고 느낀 점 쓰기 — 생각이 얼마나 바뀌었는지 바로 보입니다</li>
+      </ol>
+    </div>
+    <div class="phase p3"><span class="t">15–45′</span>
+      <h3>2부 · 나만의 회전체 만들기</h3>
+      <ol>
+        <li>팽이·항아리·도넛 중 하나를 골라 그 회전체를 만드는 평면도형을 알지오3D에 그리기</li>
+        <li>나만의 회전체 스케치 → 알지오3D로 제작(스케치가 옆에 늘 보임) → STL 내보내기</li>
+        <li>그림판3D(교사 제작 웹앱)로 색칠 → 활동지에서 바로 제출 → 휴대폰 AR 갤러리에서 함께 보기</li>
+      </ol>
+    </div>
+  </div>
+  
+  <div class="shots">
+    <figure class="shot"><img src="img/sp02-vote.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.2</span>처음 생각: 민수 또는 지연</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp03-solid.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.3</span>회전체 예상 그리기(선분·타원·옮기기·크기 도구)</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp06-before.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.6</span>두 높이를 정하고 단면 두 개 예상하기</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp06-3d.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.6</span>3D로 확인: 한 높이에서 고리 모양 단면</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp07-clue.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.7</span>숨은 단서</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp08-post.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.8</span>다시 생각 — 처음 고른 답이 함께 보임</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp09-real.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.9</span>실생활 회전체 → 알지오3D에 평면도형 그리기</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp11-sketch.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.11</span>대칭축이 있는 설계 스케치</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp12-design.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.12</span>제작 — 내 스케치가 오른쪽에 계속 보임</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp14-paint.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.14</span>그림판3D로 색칠(교사 제작 웹앱)</b></figcaption></figure>
+    <figure class="shot"><img src="img/sp15-submit.webp" alt="" loading="lazy"><figcaption><b><span class="tag s">P.15</span>활동지 안에서 제출 + AR 갤러리 QR</b></figcaption></figure>
+    <figure class="shot"><img src="img/ar-gallery.webp" alt="" loading="lazy"><figcaption><b><span class="tag p">AR</span>반별 AR 갤러리(이 안내에서는 이름 가림)</b></figcaption></figure>
+  </div>
+  <p class="caveat">화면은 시험 서버에서 가짜 계정(테스트01~03)으로 찍었습니다. 실제 학생 정보는 없습니다.</p>
+</div>
+  <p class="caveat">화면은 시험 서버에서 가짜 계정으로 찍었습니다. 실제 학생 정보는 없습니다.</p>
+</div></section>
+
+<!-- 2. platform -->
+<section id="platform" class="tint"><div class="wrap">
+  <h2><span class="num">3</span>수업 시스템(교사가 직접 개발)</h2>
+  <p class="sub">학생·교사가 함께 쓰는 하나의 웹사이트(구글 Firebase). 학생은 학교 구글 계정으로 로그인하고, 모든 기록이 한 학생 이름으로 이어집니다.</p>
+
+  <div class="feat">
+    <div class="txt">
+      <h3>학생 홈: 오늘의 퀴즈·진단·티어</h3>
+      <ul>
+        <li><b>사전·사후 진단</b>: 답·이유·확신도. 사후는 같은 개념, 다른 겉모습의 동형 문항.</li>
+        <li><b>오늘의 퀴즈</b>: 매일 같은 한 문제, 틀린 보기를 고르면 왜 헷갈리는지 설명.</li>
+        <li><b>포인트·티어</b>(브론즈→마스터)는 참여·노력에만, 정답과 무관. 간식으로 교환.</li>
+        <li><b>수학 일기</b>: 학교 시간표와 연결, 교사 답장. (자세한 내용은 4장)</li>
+      </ul>
+    </div>
+    <div class="pic"><img src="img/home-student.webp" alt="" loading="lazy"></div>
+  </div>
+
+  <div class="feat rev">
+    <div class="txt">
+      <h3>실시간 수업: 교사가 흐름을 이끈다</h3>
+      <ul>
+        <li>교사가 단계를 하나씩 열고, 모두를 한 단계로 모으고, 30초 뒤 답을 마감할 수 있습니다.</li>
+        <li>단계별 모니터링에서 쓰는 중인 답까지 보고, 오답·자신 있는 오답·미제출로 거릅니다.</li>
+        <li>차시가 끝나면 학생 기록을 바탕으로 AI(Gemini) 피드백.</li>
+      </ul>
+    </div>
+    <div class="pic duo"><img src="img/live-student.webp" alt="" loading="lazy"><img src="img/live-teacher.webp" alt="" loading="lazy"></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt">
+      <h3>회전체 만들기: 알지오3D → 그림판3D → AR</h3>
+      <ul>
+        <li>웹 활동지 안에 <b>알지오3D</b>(국가 수학 도구)와 교사가 만든 <b>그림판3D</b>를 넣었습니다.</li>
+        <li>알지오3D 화면을 작은 사진으로 남겨, 누가 실제로 회전시켰는지 교사가 봅니다.</li>
+        <li>완성 작품은 활동지에서 바로 올리고, 휴대폰 <b>AR 갤러리</b>에 반별로 모입니다.</li>
+      </ul>
+    </div>
+    <div class="pic duo"><img src="img/sp12-design.webp" alt="" loading="lazy"><img src="img/ar-gallery.webp" alt="" loading="lazy"></div>
+  </div>
+
+  <div class="feat rev">
+    <div class="txt">
+      <h3>질문하기 — 일부러 늦게 답하는 AI</h3>
+      <ul>
+        <li>개념·문제 질문(사진 가능). AI 답은 교사가 정한 시간이 지난 뒤에 공개되어 학생이 먼저 더 생각합니다.</li>
+        <li>교사는 공개 전 AI 답을 미리 보고 직접 답글을 달 수 있습니다.</li>
+      </ul>
+    </div>
+    <div class="pic"><img src="img/ask.webp" alt="" loading="lazy"></div>
+  </div>
+</div></section>
+
+<!-- 3. motivation, routines & AI -->
+<section id="routines"><div class="wrap">
+  <h2><span class="num">4</span>참여를 이끄는 장치와 AI 지원</h2>
+  <p class="sub">수업과 수업 사이에도 학생이 수학으로 돌아오게 하는 작은 일과들입니다. 모든 활동이 한 학생의 기록으로 이어져, 교사는 학생 한 명 한 명을 하나로 이어진 그림으로 봅니다.</p>
+
+  <div class="cards">
+    <div class="card"><div class="ic">🧩</div><h3>준비 진단</h3>
+      <p>단원을 시작하기 전, 바탕이 되는 초등 내용(각기둥·각뿔, 원기둥·원뿔·구, 전개도)을 10분 안에 확인합니다. 주제별 짧은 묶음으로 빈 곳을 하나씩 메우고, 답마다 이유와 확신도(1~4)를 남깁니다.</p></div>
+    <div class="card"><div class="ic">📅</div><h3>출석 체크</h3>
+      <p>첫 화면에서 하루 한 번 누릅니다. 출석 달력에 도장이 찍히고, 5일 연속마다 보너스가 붙습니다(주말은 연속을 끊지 않음).</p></div>
+    <div class="card"><div class="ic">🏅</div><h3>등급제(티어)</h3>
+      <p>누적 포인트로 게임식 티어가 정해지고, 티어마다 엠블럼이 있습니다. 배지 11종과 우리 반 TOP 5도 함께 보입니다.</p>
+      <div class="tiers"><span style="background:#B87333">브론즈 0</span><span style="background:#9AA3AE">실버 50</span><span style="background:#D4A62A">골드 150</span><span style="background:#3FA7A0">플래티넘 300</span><span style="background:#5B8DEF">다이아몬드 500</span><span style="background:#8E5BD6">마스터 800</span></div></div>
+    <div class="card"><div class="ic">🍪</div><h3>간식 교환</h3>
+      <p>모은 포인트로 간식 교환을 신청합니다. 교사가 품목·가격을 정하고, 간식을 준 뒤 앱에서 확인하면 기록이 남습니다. 포인트를 써도 티어는 내려가지 않습니다(누적 기준).</p></div>
+    <div class="card"><div class="ic">📔</div><h3>수학 일기</h3>
+      <p>학교 시간표(나이스)와 연결된 달력에 수학 시간이 표시됩니다. 학생은 별점과 함께 배운 내용·나의 활동·느낀 점·앞으로를 쓰고, 교사가 답장합니다.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>질문하기</h3>
+      <p>언제든 개념 질문·문제 질문을 올립니다(문제 사진 가능). AI는 최종 답 대신 실마리를 주고, 교사도 답글을 달 수 있습니다.</p></div>
+  </div>
+
+  <div class="feat" style="padding-top:4px">
+    <div class="txt">
+      <h3>포인트는 정답이 아니라 참여와 노력에</h3>
+      <p style="margin:0 0 10px;font-size:15px">오답도 정답과 똑같이 점수를 받으므로, 학생은 틀릴 걱정 없이 진짜 생각을 적습니다. 포인트는 서버가 기존 기록으로 계산해 학생이 고칠 수 없고, 교사는 이유를 붙여 칭찬 포인트를 줄 수 있습니다.</p>
+    </div>
+    <table class="pts"><thead><tr><th>활동</th><th>포인트</th></tr></thead><tbody><tr><td>출석 체크(하루 한 번)</td><td>5</td></tr><tr><td>5일 연속 출석마다</td><td>+10</td></tr><tr><td>오늘의 퀴즈</td><td>5</td></tr><tr><td>준비 진단</td><td>5</td></tr><tr><td>사전·사후 진단</td><td>30</td></tr><tr><td>실시간 수업 단계·활동지 쪽마다</td><td>3</td></tr><tr><td>차시를 회고까지 마치면</td><td>+10</td></tr><tr><td>수학 일기</td><td>10</td></tr></tbody></table>
+  </div>
+
+  <h3 style="margin-top:30px">🤖 API로 연결한 AI: 학생마다 개별 피드백</h3>
+  <p style="margin:0 0 14px;font-size:15px">수업 시스템의 서버 함수가 구글 Gemini 모델을 API로 부릅니다. API 키는 학생 브라우저로 가지 않습니다.</p>
+  <div class="ai">
+    <div class="card"><h3>차시마다 개별 피드백</h3>
+      <p>학생이 차시를 마치면 AI가 그 학생의 답·이유·확신도·손그림을 읽고, 처음 생각과 마지막 생각의 변화, 잘한 장면 하나, 아직 헷갈리는 점, 다음 차시로 이어질 질문 하나를 담아 그 학생만을 위한 피드백을 씁니다. 교사도 모두 볼 수 있습니다.</p></div>
+    <div class="card"><h3>학생 질문에 답하기</h3>
+      <p>질문하기에 올라온 질문에 AI가 설명과 실마리로 답합니다(최종 답은 주지 않음). 학생이 먼저 더 생각하도록 교사가 정한 시간 뒤에 공개되고, 교사는 공개 전에 미리 봅니다.</p></div>
+    <div class="card"><h3>진단 뒤 되묻는 대화</h3>
+      <p>진단 문항에 답한 뒤 AI와 이야기할 수 있습니다. 대화 전에 처음 답이 고정되어 교사는 학생 본래의 생각을 보고, AI는 알려 주기보다 되묻습니다.</p></div>
+    <div class="card"><h3>교사를 위한 반별 분석</h3>
+      <p>교사가 한 번 누르면 반 전체 기록을 AI가 정리합니다: 두드러진 오개념, 눈여겨볼 답, 다음 수업 제안. 집계와 이름을 뺀 짧은 글만 보냅니다.</p></div>
+  </div>
+  <ul class="guard caveat">
+    <li>단원 참고 자료를 지시문에 넣어, AI가 이 수업이 다루는 오개념을 되풀이하지 않게 했습니다.</li>
+    <li>비용 안전장치: 월 한도, 학생별 하루 횟수 제한, 교사용 끄기 단추.</li>
+  </ul>
+</div></section>
+
+<!-- 4. teacher view -->
+<section id="teacher" class="tint"><div class="wrap">
+  <h2><span class="num">5</span>수업 중 교사 화면</h2>
+  <p class="sub">쪽별 모니터링: 학생의 그림과 답이 바뀌는 순간 카드로 보입니다. 학생 불러오기·잠금·답 마감, 고른 답을 칠판에 공유할 수 있습니다.</p>
+  <div class="shots two">
+    <figure class="shot"><img src="img/t-monitor-p6.webp" alt="" loading="lazy"><figcaption><b><span class="tag t">P.6</span>학생들의 단면 예상 그림을 한눈에</b>3D 확인 전, 누가 고리를·누가 꽉 찬 원을 예상했는지.</figcaption></figure>
+    <figure class="shot"><img src="img/t-monitor-p8.webp" alt="" loading="lazy"><figcaption><b><span class="tag t">P.8</span>다시 생각 — 이유와 느낀 점</b></figcaption></figure>
+    <figure class="shot"><img src="img/t-live-panel.webp" alt="" loading="lazy"><figcaption><b><span class="tag t">LIVE</span>수업 막대 + 오른쪽 학생 화면</b></figcaption></figure>
+    <figure class="shot"><img src="img/t-students.webp" alt="" loading="lazy"><figcaption><b><span class="tag t">LIVE</span>학생별 현황: 지금 쪽·진행·작품 파일</b></figcaption></figure>
+  </div>
+  <h3 style="margin-top:30px">모니터링 기능 안내</h3>
+  <div class="mons">
+    <div class="card"><div class="ic">🗺️</div><h3>쪽 지도</h3><p>쪽 단추마다 그 쪽을 한 학생 수와 지금 그 쪽에 있는 학생 수가 보입니다.</p></div>
+    <div class="card"><div class="ic">🧑‍🎓</div><h3>실시간 학생 카드</h3><p>쓰는 중인 답과 그림이 바로 보입니다. 방금 바뀐 카드에 "방금", 지금 이 쪽에 있는 학생에 점, 활동지를 벗어난 학생에 "다른 탭" 표시.</p></div>
+    <div class="card"><div class="ic">🔍</div><h3>그림 쪽 보기</h3><p>그림 쪽에서는 카드에 그림만 크게 보이고, 학생을 누르면 쓴 글까지 펼쳐집니다. 번호순·최근 바뀐 순 정렬, 한 화면·작게·크게.</p></div>
+    <div class="card"><div class="ic">📣</div><h3>불러오기·잠금</h3><p>단추 하나로 모두를 지금 쪽으로 부릅니다. 잠그면 학생은 그 쪽에 머물고, 교사의 ◀ ▶에 맞춰 함께 넘어갑니다.</p></div>
+    <div class="card"><div class="ic">⏱️</div><h3>답 마감</h3><p>바로, 또는 학생 화면에 30초 카운트다운을 띄운 뒤 그 쪽 답을 마감합니다. 다른 쪽으로는 계속 갈 수 있습니다.</p></div>
+    <div class="card"><div class="ic">📢</div><h3>모두에게 공유</h3><p>고른 답이나 그림을 반 학생 모두의 화면에 띄웁니다. 이름을 숨기면 "답 1, 답 2"로 보입니다.</p></div>
+    <div class="card"><div class="ic">🖥️</div><h3>옆에 띄우는 학생 화면</h3><p>학생과 같은 활동지 화면을 오른쪽에 띄워 칠판에 보여 줍니다. 거기서 쪽을 넘기면 모니터도 (잠금 중이면 학생도) 함께 넘어갑니다.</p></div>
+    <div class="card"><div class="ic">📋</div><h3>학생별 현황</h3><p>지금 있는 쪽, 마친 활동, 알지오3D에서 실제로 회전시켰는지, 작품 파일을 제출했는지 한 줄로 봅니다.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>기록 보호</h3><p>3D 확인을 열면 예상 그림이 잠겨 처음 생각이 그대로 남습니다. 문제가 생기면 교사가 한 학생의 기록만 초기화할 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<!-- 5. evidence -->
+<section id="data"><div class="wrap">
+  <h2><span class="num">6</span>학생 생각의 변화</h2>
+  <p class="sub">1학년 6~10반(151명) 앱 기록, 2026. 11. 5. 기준. 이름·학번 없이 집계.</p>
+  <div class="kpis">
+    <div class="kpi"><b>89</b><span>명 회전체 사전 진단 제출</span></div>
+    <div class="kpi"><b>106</b><span>명 1차시 「무엇이 맞을까?」 참여</span></div>
+    <div class="kpi"><b>140</b><span>명 회전체 만들기 웹 활동지 참여</span></div>
+    <div class="kpi"><b>124</b><span>명 알지오3D로 평면도형을 직접 돌려 봄</span></div>
+  </div>
+  <div class="bars">
+    <h3>반례 전후 같은 질문(두 번 모두 답한 93명)</h3>
+    <div class="bar"><span class="lab">처음 생각</span>
+      <div class="stack"><div class="mi" style="width:58%">58%</div><div class="ji" style="width:40%">40%</div><div class="ne" style="width:2%"></div></div></div>
+    <div class="bar"><span class="lab">다시 생각</span>
+      <div class="stack"><div class="mi" style="width:27%">27%</div><div class="ji" style="width:69%">69%</div><div class="ne" style="width:4%"></div></div></div>
+    <div class="legend"><span><i class="mi"></i>민수: "항상 원" (오개념)</span><span><i class="ji"></i>지연: "원이 아닐 수도" (정답)</span><span><i class="ne"></i>둘 다 아님</span></div>
+    <p style="margin:12px 0 0">반례(꼭짓점 하나만 축에 닿은 직각삼각형 → 가운데가 빈 단면)를 만난 뒤 정답 선택이 <b>40% → 69%</b>. 수업 중 105명 가운데 <b>76%</b>가 "가운데가 빈 단면은 원이 아니다"라고 판단했습니다.</p>
+    <div class="quote"><small>학생 글(원문 그대로)</small>"회전축에 안 닿아있는 부분이 있으면 회전축에 수직인 평면으로 잘랐을 때 만들어지는 단면에 가운데에 구멍이 생길 수 있고 회전축에 안 닿아있는 부분 없이 다 닿아있으면 구멍이 나지 않는다"</div>
+    <ul class="caveat">
+      <li>1차시 기록은 9반이 없어 4개 반(106명) 기준입니다.</li>
+      <li>‘다시 생각’까지 답한 학생만 비교에 들어가 끝까지 간 학생 쪽으로 기울 수 있습니다.</li>
+      <li>‘민수·지연’은 문항 속 가상 인물입니다.</li>
+    </ul>
+  </div>
+</div></section>
+
+
+
+<!-- 7. principles -->
+<section id="principles"><div class="wrap">
+  <h2><span class="num">7</span>설계 원칙</h2>
+  <p class="sub">학생들과 수업하며 교사가 세운 원칙입니다.</p>
+  <div class="prin">
+    <div class="pr"><div class="ic">🌱</div><h3>딱지 대신 생각 변화</h3><p>학생에게 오개념 딱지를 보여 주지 않습니다. 학생은 자기 생각의 변화를, 교사는 진단 결과를 봅니다.</p></div>
+    <div class="pr"><div class="ic">🧠</div><h3>먼저 생각, AI는 나중</h3><p>3D 확인 전에 예상을 잠그고, AI 답은 늦게 공개하며, 처음 답은 남깁니다.</p></div>
+    <div class="pr"><div class="ic">🎮</div><h3>정답이 아니라 참여에 보상</h3><p>포인트는 출석·퀴즈·일기·수업 단계에서. 틀려도 맞아도 같은 점수입니다.</p></div>
+    <div class="pr"><div class="ic">🧑‍🏫</div><h3>수업 흐름은 교사가</h3><p>불러오기·잠금·마감으로 30명이 함께 가면서도 모든 답이 보입니다.</p></div>
+    <div class="pr"><div class="ic">✋</div><h3>손으로 먼저, 도구는 확인</h3><p>학생이 직접 그려 본 다음 3D 도구로 확인합니다.</p></div>
+    <div class="pr"><div class="ic">🔒</div><h3>개인정보 기본 보호</h3><p>학교 구글 계정, 본인·교사만 보는 기록, 공개 갤러리는 이름 가림.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap row">
+  <div>
+    <b>구월중학교 수학과 조창현</b><br>
+    한국과학창의재단·인천광역시교육청 「오답의 재발견」 운영학교, 2026
+  </div>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><p></p></div>
+<script>
+(function () {
+  var html = document.documentElement;
+  var lb = document.getElementById('lb'), lbi = lb.querySelector('img'), lbp = lb.querySelector('p');
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('figure.shot img, .feat .pic img');
+    if (img) {
+      lbi.src = img.src;
+      var cap = img.closest('figure') && img.closest('figure').querySelector('figcaption b');
+      lbp.textContent = cap ? cap.innerText : '';
+      lb.classList.add('on'); return;
+    }
+    if (e.target.closest('#lb')) lb.classList.remove('on');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
